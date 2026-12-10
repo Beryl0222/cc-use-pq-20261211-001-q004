@@ -158,3 +158,41 @@ test("receiving bay requires enough time and both ends within availability", asy
   assert.deepEqual(result.schedule[0].attempts.map(item => item.status), ["outside_availability", "duration", "scheduled"]);
   assert.equal(result.schedule[1].chosen!.from, 59);
 });
+
+test("same-number receipts issued by different lenders stay independent and both release", async t => {
+  const data = await fixture();
+  t.after(data.close);
+  const [north, east] = data.checks;
+  // Each lending library runs its own receipt sequence, so R-1 exists for both.
+  const sharedNumber = "R-1";
+  await data.json("receipts.json", { receipts: [
+    { ...north, receipt: sharedNumber },
+    { ...east, receipt: sharedNumber },
+  ] });
+  const report = await preview(data.inputs, 35);
+  assert.deepEqual(report.checked.map(row => row.state), ["ready", "ready"]);
+  assert.deepEqual(report.checked.map(row => row.crates[0].inspection), [
+    { state: "confirmed", witness: [sharedNumber] },
+    { state: "confirmed", witness: [sharedNumber] },
+  ]);
+});
+
+test("borrowing another lender's same-number receipt with its proof cannot confirm a crate", async t => {
+  const data = await fixture();
+  t.after(data.close);
+  const [north, east] = data.checks;
+  // A same-number receipt carrying the other library's book proof is offered for
+  // the North crate; the seal and crate label match but the sealed material does not.
+  await data.json("receipts.json", { receipts: [
+    { ...north, receipt: "R-1" },
+    { ...east, receipt: "R-1" },
+    { ...north, receipt: "R-1", minute: 31, proof: data.stamp.proof },
+  ] });
+  const report = await preview(data.inputs, 35);
+  const slate = report.checked.find(row => row.book === "Slate")!;
+  assert.equal(slate.state, "receipts_held");
+  assert.equal(slate.crates[0].inspection.state, "conflicting");
+  // The independent East loan is untouched by the North-side dispute.
+  const stamp = report.checked.find(row => row.book === "Stamp")!;
+  assert.equal(stamp.state, "ready");
+});

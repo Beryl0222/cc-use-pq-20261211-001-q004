@@ -41,9 +41,11 @@ function reduceReceipts(raw: unknown, asOf: number) {
   }
   const grouped = new Map<string, UnloadingReceipt[]>();
   for (const row of list(data.receipts, 10_000, receipt).filter(row => row.minute <= asOf)) {
-    const list = grouped.get(row.receiver + "/" + row.receipt) ?? [];
+    // Receipt numbers restart per lending library; only copies naming the same
+    // receiver, book and receipt id can be contradictory duplicates.
+    const list = grouped.get(row.receiver + "/" + row.book + "/" + row.receipt) ?? [];
     list.push(row);
-    grouped.set(row.receiver + "/" + row.receipt, list);
+    grouped.set(row.receiver + "/" + row.book + "/" + row.receipt, list);
   }
   const candidates: UnloadingReceipt[] = [];
   const conflicts = new Set<string>();

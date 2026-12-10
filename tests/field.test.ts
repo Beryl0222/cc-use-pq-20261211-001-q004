@@ -39,6 +39,53 @@ test("unloading confirms only the actual crate in the assigned slot", async t =>
   await assert.rejects(() => verifyUnloading(report, packets, proof), /cannot be replayed/);
 });
 
+test("same-number unloading receipts from two lenders each verify their own sealed crate", async t => {
+  const f = await fixture();
+  t.after(f.close);
+  const report = f.path("report.json");
+  const ready = await issue(f.inputs, 37, report);
+  const packets = f.path("receiving.json");
+  // Both libraries number their unloading receipt "U-1"; they name distinct books,
+  // crates and proofs, so neither is a contradictory duplicate of the other.
+  const slateSlot = ready.report.schedule.find(row => row.book === "Slate")!.chosen!;
+  const stampSlot = ready.report.schedule.find(row => row.book === "Stamp")!.chosen!;
+  const content = { format: "loan-unloading/1", handoff: ready.checksum, receipts: [
+    { receipt: "U-1", book: "Slate", crate: "BoxN", bay: slateSlot.bay, receiver: "Atrium",
+      proof: f.slate.proof, minute: slateSlot.from + 1, mass: 1000, result: "unloaded" },
+    { receipt: "U-1", book: "Stamp", crate: "BoxE", bay: stampSlot.bay, receiver: "Atrium",
+      proof: f.stamp.proof, minute: stampSlot.from + 1, mass: 500, result: "unloaded" },
+  ] };
+  await f.json("receiving.json", content);
+  const audited = await unloading(report, packets, 80);
+  assert.deepEqual(audited.confirmed.map(row => [row.book, row.state, row.receipt]), [
+    ["Slate", "unloaded", "U-1"], ["Stamp", "unloaded", "U-1"],
+  ]);
+  assert.deepEqual(audited.ignored, []);
+});
+
+test("a same-number unloading receipt carrying the other lender's proof is turned away", async t => {
+  const f = await fixture();
+  t.after(f.close);
+  const report = f.path("report.json");
+  const ready = await issue(f.inputs, 37, report);
+  const packets = f.path("receiving.json");
+  const slateSlot = ready.report.schedule.find(row => row.book === "Slate")!.chosen!;
+  const stampSlot = ready.report.schedule.find(row => row.book === "Stamp")!.chosen!;
+  const content = { format: "loan-unloading/1", handoff: ready.checksum, receipts: [
+    // Reusing East's receipt number and East's sealed proof against the North crate.
+    { receipt: "U-1", book: "Slate", crate: "BoxN", bay: slateSlot.bay, receiver: "Atrium",
+      proof: f.stamp.proof, minute: slateSlot.from + 1, mass: 1000, result: "unloaded" },
+    { receipt: "U-1", book: "Stamp", crate: "BoxE", bay: stampSlot.bay, receiver: "Atrium",
+      proof: f.stamp.proof, minute: stampSlot.from + 1, mass: 500, result: "unloaded" },
+  ] };
+  await f.json("receiving.json", content);
+  const audited = await unloading(report, packets, 80);
+  assert.deepEqual(audited.confirmed.map(row => [row.book, row.state]), [
+    ["Slate", "missing"], ["Stamp", "unloaded"],
+  ]);
+  assert.deepEqual(audited.ignored, [{ receipt: "U-1", reason: "wrong_book_proof" }]);
+});
+
 test("condition journal rejects a custody stage from the wrong curator", async t => {
   const f = await fixture();
   t.after(f.close);

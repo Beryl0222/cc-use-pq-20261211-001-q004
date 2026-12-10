@@ -48,7 +48,9 @@ export class ReceiptIndex {
 
   constructor(rows: readonly Receipt[], cutoff: number) {
     const visible = rows.filter(item => item.minute <= cutoff);
-    const byReceipt = grouping(visible, item => item.museum + "/" + item.receipt);
+    // Receipt numbers are issued independently by each lending library, so a
+    // duplicate id on another museum's book is a separate receipt, not a conflict.
+    const byReceipt = grouping(visible, item => item.museum + "/" + item.book + "/" + item.receipt);
     this.conflicting = new Set();
     for (const [key, copies] of byReceipt) {
       if (copies.slice(1).some(item => canonical(item) !== canonical(copies[0]))) {
@@ -67,7 +69,7 @@ export class ReceiptIndex {
     const latest = visible.reduce((best, item) => Math.max(best, item.minute), arrived);
     const selected = visible.filter(item => item.minute === latest);
     const witness = [...new Set(selected.map(item => item.receipt))].sort(order);
-    if (selected.some(item => this.conflicting.has(item.museum + "/" + item.receipt)) ||
+    if (selected.some(item => this.conflicting.has(item.museum + "/" + item.book + "/" + item.receipt)) ||
         selected.some(item => item.state !== selected[0].state)) {
       return { state: "conflicting", witness };
     }
