@@ -1,0 +1,7 @@
+69:{"type":"open","book":"BookNorth","lender":"NorthHall","received":16}
+157:{"type":"piece","number":1,"object":"OBJ-2041","crate":"CRATE-07","seal":"SEAL-N7","mass":500,"condition":"clear","note":"跨馆同标场景记录 OBJ-2041"}
+157:{"type":"piece","number":2,"object":"OBJ-2044","crate":"CRATE-07","seal":"SEAL-N7","mass":500,"condition":"clear","note":"跨馆同标场景记录 OBJ-2044"}
+104:{"type":"close","count":2,"contents":"644ab60bf965d31e01a9d45ce1414a09c43adebcf61b55ab24d2fdaeb45ccca6"}
+69:{"type":"open","book":"BookSouth","lender":"SouthHall","received":18}
+157:{"type":"piece","number":1,"object":"OBJ-2042","crate":"CRATE-07","seal":"SEAL-S7","mass":480,"condition":"clear","note":"跨馆同标场景记录 OBJ-2042"}
+104:{"type":"close","count":1,"contents":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}

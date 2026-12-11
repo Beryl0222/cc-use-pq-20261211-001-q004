@@ -1,0 +1,24 @@
+{
+  "receipts": [
+    {
+      "receipt": "RcpNorthValid",
+      "book": "BookNorth",
+      "crate": "CRATE-07",
+      "museum": "Atrium",
+      "seal": "SEAL-N7",
+      "proof": "644ab60bf965d31e01a9d45ce1414a09c43adebcf61b55ab24d2fdaeb45ccca6",
+      "minute": 30,
+      "state": "confirmed"
+    },
+    {
+      "receipt": "RcpBorrowedSouthNumber",
+      "book": "BookNorth",
+      "crate": "CRATE-07",
+      "museum": "Atrium",
+      "seal": "SEAL-S7",
+      "proof": "b7b7764741c0b7eb22ebf7b540c97f00b49c2e0d36d2402bc75833c80b987a7d",
+      "minute": 31,
+      "state": "confirmed"
+    }
+  ]
+}

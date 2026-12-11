@@ -4,7 +4,7 @@
 
 ## 使用
 
-体检命令为 `npm test`，构建为 `npm run build`，完整演示为 `npm run acceptance`。构建后 `npm run loan-vault -- preview` 可读取以下文件参数。
+体检命令为 `npm test`，构建为 `npm run build`，完整演示为 `npm run acceptance`，跨馆同标场景的端到端演示为 `npm run pq-demo`（输入与产物落在 `pq-scenario/`）。构建后 `npm run loan-vault -- preview` 可读取以下文件参数。
 
 | 选项 | 输入 |
 | --- | --- |
@@ -18,6 +18,12 @@
 `issue` 在同样参数上加 `--report`，生成一次性报告。 `verify` 从报告取截止分钟，使用同一组输入重算。 `trace` 以 `--report --inventory --book --object` 取回档案记载的原字节区间及 Base64。 `read` 检视报告。 `compare` 用 `--before --after` 对照两份已出具报告。
 
 `unloading` 使用 `--report --receipts --at` 核对实际卸货。签出用 `issue-unloading` 加 `--out`，复核用 `verify-unloading`。 `ledger` 用 `--report --ledger` 对照签发与现场排班。 `condition` 用 `--report --diary --at` 核对装载前与入库现场的记录，两者也能用对应 `issue-*` 命令签出文件。
+
+## 跨馆同标与待核
+
+两个出借馆的工具可能打印**完全相同的运输箱标**，各馆目录里的物件编号也可能只是近似（如 `OBJ-2041` 与 `OBJ-2042`）。因此箱标字符串不是全局身份：目录中的箱按 `出借馆(owner) + 箱标(crate)` 解析，同一标签可以属于不同馆、配不同封条与容量；物件仍按各自借展册内的精确编号匹配，近似编号不会互相归并。
+
+收件记录按帧册自身的 `open`（册号、出借馆、到达分钟）与 `close` 摘要链成立。一袋混放记录中某册缺 ordinal、条目数或内容摘要不符时，该册整册不入结论，只留下带字节区间的 fault；对应目录册为 `not_received` 或 `receipts_held`，排班为 `not_ready`，即继续待核、不占库位。有效独立回执必须同时命中册号、箱标、该馆箱封条、确切内容摘要与接收馆；拿另一馆同号箱的回执（封条或摘要不同）不会确认。卸货扫描再以已签报告中的预约槽、库位、接收馆、册摘要和整箱质量复核同一只箱，借用另一馆同号收据会得到 `wrong_book_proof`、`mass_mismatch` 或 `no_scheduled_handoff` 并进入 `ignored`。
 
 ## 来件
 

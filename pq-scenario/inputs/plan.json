@@ -1,0 +1,29 @@
+{
+  "requests": [
+    {
+      "id": "ReqNorth",
+      "book": "BookNorth",
+      "handling": "reserved",
+      "options": [
+        {
+          "bay": "BayNorth",
+          "from": 50,
+          "to": 62
+        }
+      ]
+    },
+    {
+      "id": "ReqSouth",
+      "book": "BookSouth",
+      "handling": "ordinary",
+      "options": [
+        {
+          "bay": "BaySouth",
+          "from": 58,
+          "to": 70
+        }
+      ]
+    }
+  ],
+  "unavailable": []
+}

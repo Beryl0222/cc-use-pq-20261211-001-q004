@@ -34,8 +34,25 @@ export interface Facility {
 export interface Catalog {
   edition: string;
   loans: Map<string, Loan>;
+  /** Keyed by crateKey(owner, crate): a printed box label is only unique
+   *  inside one lending museum, and two lenders' tools may print the same label. */
   crates: Map<string, Crate>;
   facilities: Map<string, Facility>;
+}
+
+/** A transport label printed by a lender's tool identifies a physical crate
+ *  only together with that lender; identical label strings from two museums are
+ *  distinct crates with distinct seals and capacities. */
+export function crateKey(owner: string, crate: string): string {
+  return owner + "/" + crate;
+}
+
+export function resolveCrate(catalog: Catalog, owner: string, label: string): Crate {
+  const crate = catalog.crates.get(crateKey(owner, label));
+  if (!crate) {
+    throw new Error("catalog has no crate label " + label + " for lender " + owner);
+  }
+  return crate;
 }
 
 function objectPolicy(raw: unknown): ObjectPolicy {
@@ -84,7 +101,7 @@ export function catalog(raw: unknown): Catalog {
     throw new Error("unsupported catalog version");
   }
   const loans = unique(list(row.loans, 1000, loan), item => item.book, "book");
-  const crates = unique(list(row.crates, 3000, crate), item => item.crate, "crate");
+  const crates = unique(list(row.crates, 3000, crate), item => crateKey(item.owner, item.crate), "crate");
   const facilities = unique(list(row.facilities, 250, facility), item => item.bay, "bay");
   const objectOwners = new Map<string, string>();
   for (const item of loans.values()) {
@@ -94,7 +111,8 @@ export function catalog(raw: unknown): Catalog {
         throw new Error("object assigned to different lending museums");
       }
       objectOwners.set(policy.object, item.lender);
-      if (crates.get(policy.crate)?.owner !== item.lender) {
+      const assigned = crates.get(crateKey(item.lender, policy.crate));
+      if (!assigned || assigned.owner !== item.lender) {
         throw new Error("catalog assigns an object to a crate outside the lending museum");
       }
     }

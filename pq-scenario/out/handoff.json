@@ -1,0 +1,153 @@
+{
+  "report": {
+    "format": "loan-handoff/1",
+    "edition": "PQ-20261211-001-004",
+    "cutoff": 40,
+    "inputs": {
+      "catalog": "b1876a06b52cf946f817d7e5390694b9e2e866b9a80cc514c4c92f3cb0d99c98",
+      "receipts": "9874ecf415e65d5f1370a6e51f7cef418702604c897bc384e4a15cfa72a768d3",
+      "plan": "16b90d431204a6847f77b95bb524423102188d290609c9bdfb4ca672b6273615"
+    },
+    "streams": [
+      {
+        "source": "BagOne",
+        "size": 850,
+        "digest": "fa0a11262fc9b8db55fb92b8daae55e9fe8bc02ca7debc065476d1357fe9d1ee"
+      },
+      {
+        "source": "BagTwo",
+        "size": 344,
+        "digest": "996b1ef6b22f68f8044169f8d583e4f0475da53c8b6f1d301191912fa95d72b6"
+      }
+    ],
+    "checked": [
+      {
+        "book": "BookNorth",
+        "lender": "NorthHall",
+        "receiver": "Atrium",
+        "items": [
+          {
+            "object": "OBJ-2041",
+            "crate": "CRATE-07",
+            "state": "accepted",
+            "span": {
+              "source": "BagOne",
+              "start": 73,
+              "end": 235
+            },
+            "observedMass": 500
+          },
+          {
+            "object": "OBJ-2044",
+            "crate": "CRATE-07",
+            "state": "accepted",
+            "span": {
+              "source": "BagOne",
+              "start": 235,
+              "end": 397
+            },
+            "observedMass": 500
+          }
+        ],
+        "crates": [
+          {
+            "crate": "CRATE-07",
+            "total": 1000,
+            "inspection": {
+              "state": "confirmed",
+              "witness": [
+                "RcpNorthValid"
+              ]
+            }
+          }
+        ],
+        "unlisted": [],
+        "received": 16,
+        "proof": "644ab60bf965d31e01a9d45ce1414a09c43adebcf61b55ab24d2fdaeb45ccca6",
+        "source": {
+          "source": "BagOne",
+          "start": 0,
+          "end": 506
+        },
+        "state": "ready"
+      },
+      {
+        "book": "BookSouth",
+        "lender": "SouthHall",
+        "receiver": "Atrium",
+        "items": [
+          {
+            "object": "OBJ-2042",
+            "crate": "CRATE-07",
+            "state": "accepted",
+            "span": {
+              "source": "BagTwo",
+              "start": 73,
+              "end": 235
+            },
+            "observedMass": 480
+          }
+        ],
+        "crates": [
+          {
+            "crate": "CRATE-07",
+            "total": 480,
+            "inspection": {
+              "state": "missing",
+              "witness": []
+            }
+          }
+        ],
+        "unlisted": [],
+        "received": 23,
+        "proof": "b7b7764741c0b7eb22ebf7b540c97f00b49c2e0d36d2402bc75833c80b987a7d",
+        "source": {
+          "source": "BagTwo",
+          "start": 0,
+          "end": 344
+        },
+        "state": "receipts_held"
+      }
+    ],
+    "other": [],
+    "faults": [
+      {
+        "span": {
+          "source": "BagOne",
+          "start": 741,
+          "end": 850
+        },
+        "reason": "book count or digest not verified"
+      }
+    ],
+    "schedule": [
+      {
+        "request": "ReqNorth",
+        "book": "BookNorth",
+        "attempts": [
+          {
+            "placement": {
+              "bay": "BayNorth",
+              "from": 50,
+              "to": 62
+            },
+            "status": "scheduled"
+          }
+        ],
+        "state": "scheduled",
+        "chosen": {
+          "bay": "BayNorth",
+          "from": 50,
+          "to": 62
+        }
+      },
+      {
+        "request": "ReqSouth",
+        "book": "BookSouth",
+        "attempts": [],
+        "state": "not_ready"
+      }
+    ]
+  },
+  "checksum": "6a9c97b023061dabe21fd8a3b087d47a6a68be752e72b3548449a35b3cc5fc5e"
+}

@@ -1,6 +1,7 @@
 import type { Book, FiledPiece, IntakeFault } from "../wire/book.js";
 import type { Span } from "../wire/frame.js";
 import type { Catalog, Loan, ObjectPolicy } from "../catalog/loans.js";
+import { resolveCrate } from "../catalog/loans.js";
 import { canonical, order } from "../catalog/schema.js";
 import { ReceiptIndex, type Decision } from "./receipts.js";
 
@@ -45,12 +46,12 @@ function stableSources(a: Book, b: Book) {
   return a.received - b.received || order(a.span.source, b.span.source) || a.span.start - b.span.start;
 }
 
-function checkPiece(policy: ObjectPolicy, piece: FiledPiece | undefined, catalog: Catalog, totals: Map<string, number>): ObjectFinding {
+function checkPiece(policy: ObjectPolicy, piece: FiledPiece | undefined, catalog: Catalog, totals: Map<string, number>, lender: string): ObjectFinding {
   const base = { object: policy.object, crate: policy.crate };
   if (!piece) {
     return { ...base, state: "absent" };
   }
-  const crate = catalog.crates.get(policy.crate)!;
+  const crate = resolveCrate(catalog, lender, policy.crate);
   let state: ObjectState = "accepted";
   if (piece.crate !== policy.crate) {
     state = "wrong_crate";
@@ -86,10 +87,11 @@ function auditLoan(loan: Loan, books: Book[], catalog: Catalog, receipts: Receip
   for (const piece of first.pieces) {
     totals.set(piece.crate, (totals.get(piece.crate) ?? 0) + piece.mass);
   }
-  const items = loan.pieces.map(policy => checkPiece(policy, index.get(policy.object), catalog, totals));
-  const crates = [...new Set(loan.pieces.map(piece => piece.crate))].sort(order).map(crate => ({
-    crate, total: totals.get(crate) ?? 0,
-    inspection: receipts.check(loan.book, crate, catalog.crates.get(crate)!.seal, loan.receiver, first.proof, first.received),
+  const items = loan.pieces.map(policy => checkPiece(policy, index.get(policy.object), catalog, totals, loan.lender));
+  const crates = [...new Set(loan.pieces.map(piece => piece.crate))].sort(order).map(label => ({
+    crate: label, total: totals.get(label) ?? 0,
+    inspection: receipts.check(loan.book, label, resolveCrate(catalog, loan.lender, label).seal,
+      loan.receiver, first.proof, first.received),
   }));
   const unlisted = first.pieces.filter(piece => !expected.has(piece.object));
   const state = items.some(piece => piece.state !== "accepted") || unlisted.length ? "objects_held"

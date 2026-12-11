@@ -1,0 +1,112 @@
+{
+  "scenario": "pq-20261211-001-004",
+  "handoffChecksum": "6a9c97b023061dabe21fd8a3b087d47a6a68be752e72b3548449a35b3cc5fc5e",
+  "verify": {
+    "verified": true,
+    "checksum": "6a9c97b023061dabe21fd8a3b087d47a6a68be752e72b3548449a35b3cc5fc5e"
+  },
+  "dispositions": [
+    {
+      "book": "BookNorth",
+      "lender": "NorthHall",
+      "state": "ready",
+      "items": [
+        [
+          "OBJ-2041",
+          "accepted"
+        ],
+        [
+          "OBJ-2044",
+          "accepted"
+        ]
+      ],
+      "crates": [
+        {
+          "label": "CRATE-07",
+          "total": 1000,
+          "inspection": {
+            "state": "confirmed",
+            "witness": [
+              "RcpNorthValid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "book": "BookSouth",
+      "lender": "SouthHall",
+      "state": "receipts_held",
+      "items": [
+        [
+          "OBJ-2042",
+          "accepted"
+        ]
+      ],
+      "crates": [
+        {
+          "label": "CRATE-07",
+          "total": 480,
+          "inspection": {
+            "state": "missing",
+            "witness": []
+          }
+        }
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "span": {
+        "source": "BagOne",
+        "start": 741,
+        "end": 850
+      },
+      "reason": "book count or digest not verified"
+    }
+  ],
+  "schedule": [
+    {
+      "book": "BookNorth",
+      "state": "scheduled",
+      "chosen": {
+        "bay": "BayNorth",
+        "from": 50,
+        "to": 62
+      }
+    },
+    {
+      "book": "BookSouth",
+      "state": "not_ready",
+      "chosen": null
+    }
+  ],
+  "unloading": [
+    {
+      "book": "BookNorth",
+      "crate": "CRATE-07",
+      "receivingBay": "BayNorth",
+      "state": "unloaded",
+      "receipt": "ScanNorthOk",
+      "reportedMass": 1000
+    }
+  ],
+  "ignored": [
+    {
+      "receipt": "ScanBorrowedSameNumber",
+      "reason": "wrong_book_proof"
+    },
+    {
+      "receipt": "ScanSouthPending",
+      "reason": "no_scheduled_handoff"
+    },
+    {
+      "receipt": "ScanWrongMass",
+      "reason": "mass_mismatch"
+    }
+  ],
+  "unloadingVerify": {
+    "verified": true,
+    "checksum": "54f2f6d86bfa754f42f7e5302115d75e4b7fd9264a23c3a4716b589cfb9f4ae8"
+  }
+}

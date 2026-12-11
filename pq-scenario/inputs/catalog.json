@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "edition": "PQ-20261211-001-004",
+  "loans": [
+    {
+      "book": "BookNorth",
+      "lender": "NorthHall",
+      "receiver": "Atrium",
+      "from": 5,
+      "to": 120,
+      "deposit": 10,
+      "pieces": [
+        {
+          "object": "OBJ-2041",
+          "crate": "CRATE-07",
+          "mass": 500,
+          "tolerance": 25,
+          "display": "CeladonPlate"
+        },
+        {
+          "object": "OBJ-2044",
+          "crate": "CRATE-07",
+          "mass": 500,
+          "tolerance": 25,
+          "display": "CeladonBowl"
+        }
+      ]
+    },
+    {
+      "book": "BookSouth",
+      "lender": "SouthHall",
+      "receiver": "Atrium",
+      "from": 6,
+      "to": 120,
+      "deposit": 12,
+      "pieces": [
+        {
+          "object": "OBJ-2042",
+          "crate": "CRATE-07",
+          "mass": 480,
+          "tolerance": 20,
+          "display": "BronzeVessel"
+        }
+      ]
+    }
+  ],
+  "crates": [
+    {
+      "crate": "CRATE-07",
+      "seal": "SEAL-N7",
+      "owner": "NorthHall",
+      "capacity": 1200
+    },
+    {
+      "crate": "CRATE-07",
+      "seal": "SEAL-S7",
+      "owner": "SouthHall",
+      "capacity": 900
+    }
+  ],
+  "facilities": [
+    {
+      "owner": "Atrium",
+      "bay": "BayNorth",
+      "maximumMass": 2000,
+      "windows": [
+        {
+          "from": 40,
+          "to": 130
+        }
+      ]
+    },
+    {
+      "owner": "Atrium",
+      "bay": "BaySouth",
+      "maximumMass": 700,
+      "windows": [
+        {
+          "from": 40,
+          "to": 130
+        }
+      ]
+    }
+  ]
+}

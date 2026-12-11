@@ -1,0 +1,11 @@
+{
+  "book": "BookSouth",
+  "object": "OBJ-2042",
+  "finding": "accepted",
+  "span": {
+    "source": "BagTwo",
+    "start": 73,
+    "end": 235
+  },
+  "originalBase64": "MTU3OnsidHlwZSI6InBpZWNlIiwibnVtYmVyIjoxLCJvYmplY3QiOiJPQkotMjA0MiIsImNyYXRlIjoiQ1JBVEUtMDciLCJzZWFsIjoiU0VBTC1TNyIsIm1hc3MiOjQ4MCwiY29uZGl0aW9uIjoiY2xlYXIiLCJub3RlIjoi6Leo6aaG5ZCM5qCH5Zy65pmv6K6w5b2VIE9CSi0yMDQyIn0K"
+}

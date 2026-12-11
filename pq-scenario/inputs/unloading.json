@@ -1,0 +1,50 @@
+{
+  "format": "loan-unloading/1",
+  "handoff": "6a9c97b023061dabe21fd8a3b087d47a6a68be752e72b3548449a35b3cc5fc5e",
+  "receipts": [
+    {
+      "receipt": "ScanNorthOk",
+      "book": "BookNorth",
+      "crate": "CRATE-07",
+      "bay": "BayNorth",
+      "receiver": "Atrium",
+      "proof": "644ab60bf965d31e01a9d45ce1414a09c43adebcf61b55ab24d2fdaeb45ccca6",
+      "minute": 55,
+      "mass": 1000,
+      "result": "unloaded"
+    },
+    {
+      "receipt": "ScanBorrowedSameNumber",
+      "book": "BookNorth",
+      "crate": "CRATE-07",
+      "bay": "BayNorth",
+      "receiver": "Atrium",
+      "proof": "b7b7764741c0b7eb22ebf7b540c97f00b49c2e0d36d2402bc75833c80b987a7d",
+      "minute": 56,
+      "mass": 480,
+      "result": "unloaded"
+    },
+    {
+      "receipt": "ScanWrongMass",
+      "book": "BookNorth",
+      "crate": "CRATE-07",
+      "bay": "BayNorth",
+      "receiver": "Atrium",
+      "proof": "644ab60bf965d31e01a9d45ce1414a09c43adebcf61b55ab24d2fdaeb45ccca6",
+      "minute": 57,
+      "mass": 480,
+      "result": "unloaded"
+    },
+    {
+      "receipt": "ScanSouthPending",
+      "book": "BookSouth",
+      "crate": "CRATE-07",
+      "bay": "BaySouth",
+      "receiver": "Atrium",
+      "proof": "b7b7764741c0b7eb22ebf7b540c97f00b49c2e0d36d2402bc75833c80b987a7d",
+      "minute": 59,
+      "mass": 480,
+      "result": "unloaded"
+    }
+  ]
+}

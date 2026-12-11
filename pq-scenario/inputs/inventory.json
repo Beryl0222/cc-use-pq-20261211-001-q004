@@ -1,0 +1,12 @@
+{
+  "streams": [
+    {
+      "source": "BagOne",
+      "file": "bag-one.bin"
+    },
+    {
+      "source": "BagTwo",
+      "file": "bag-two.bin"
+    }
+  ]
+}
